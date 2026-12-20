@@ -4,92 +4,42 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANIMAL RUSH | فروش سکه</title>
 <style>
-:root{--bg:#0b1020;--card:#151d33;--gold:#ffc857;--muted:#aeb9d0;--green:#32d296;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#1b2c50,#090e1b 65%);color:#fff}
-header{padding:34px 18px;text-align:center;background:linear-gradient(135deg,#18294b,#10172a);border-bottom:1px solid #33415e}
-.logo{font-size:clamp(28px,6vw,48px);font-weight:900;color:var(--gold);letter-spacing:1px}header p{color:var(--muted);margin:10px 0 0}
-.wrap{max-width:1050px;margin:24px auto;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:rgba(21,29,51,.96);border:1px solid #2b3a5b;border-radius:18px;padding:20px;box-shadow:0 12px 30px #0003}
-h2{font-size:20px;margin:0 0 14px;color:var(--gold)}.stat{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2a3550;color:var(--muted)}.stat strong{color:white}
-.coins{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.coin{border:1px solid #425477;background:#202d49;color:white;border-radius:10px;padding:11px 3px;cursor:pointer;font-weight:bold}.coin.active,.coin:hover{background:var(--gold);color:#171717;border-color:var(--gold)}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3b4b6c;background:#0d1528;color:white;margin:6px 0 12px;font:inherit}button,.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer;font:inherit}.btn2{background:#293957;color:white;border:1px solid #425477}.muted{color:var(--muted);font-size:13px;line-height:1.8}.notice{background:#342b17;border:1px solid #7d6325;color:#ffe4a0;padding:12px;border-radius:12px;line-height:1.8}
-#reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.review{background:#0e172b;padding:12px;border-radius:12px;border:1px solid #2b3a5b}.review img{width:100%;max-height:210px;object-fit:contain;border-radius:8px}
-.hidden{display:none}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}footer{text-align:center;color:#8390aa;padding:30px 12px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #34415d;text-align:right}
-@media(max-width:420px){.coins{grid-template-columns:repeat(4,1fr)}}
-</style></head>
+:root{--card:#151d33;--gold:#ffc857;--muted:#aeb9d0;--green:#32d296;--red:#ff647c}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#1b2c50,#090e1b 65%);color:#fff}header{padding:34px 18px;text-align:center;background:linear-gradient(135deg,#18294b,#10172a);border-bottom:1px solid #33415e}.logo{font-size:clamp(28px,6vw,48px);font-weight:900;color:var(--gold)}header p{color:var(--muted);margin:10px 0 0}.wrap{max-width:1050px;margin:24px auto;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:rgba(21,29,51,.96);border:1px solid #2b3a5b;border-radius:18px;padding:20px;box-shadow:0 12px 30px #0003}h2{font-size:20px;margin:0 0 14px;color:var(--gold)}.stat{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2a3550;color:var(--muted)}.stat strong{color:white}.coins{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.coin{border:1px solid #425477;background:#202d49;color:white;border-radius:10px;padding:11px 3px;cursor:pointer;font-weight:bold}.coin.active,.coin:hover{background:var(--gold);color:#171717;border-color:var(--gold)}input{width:100%;padding:12px;border-radius:10px;border:1px solid #3b4b6c;background:#0d1528;color:white;margin:6px 0 12px;font:inherit}button{border:0;border-radius:10px;padding:12px 16px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer;font:inherit}.btn2{background:#293957;color:white;border:1px solid #425477}.muted{color:var(--muted);font-size:13px;line-height:1.8}.notice{background:#342b17;border:1px solid #7d6325;color:#ffe4a0;padding:12px;border-radius:12px;line-height:1.8}#reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.review{background:#0e172b;padding:12px;border-radius:12px;border:1px solid #2b3a5b}.review img{width:100%;max-height:210px;object-fit:contain;border-radius:8px}.hidden{display:none}footer{text-align:center;color:#8390aa;padding:30px 12px}table{width:100%;border-collapse:collapse;font-size:13px;overflow-wrap:anywhere}td,th{padding:9px;border-bottom:1px solid #34415d;text-align:right}.admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-actions button{padding:8px}@media(max-width:420px){.coins{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body>
 <header><div class="logo">🐾 ANIMAL RUSH</div><p>فروش سکه با کیفیت • خرید آسان • نمایش رضایت خریداران</p></header>
 <main class="wrap">
-<section class="card" style="margin-top:16px"><h2>💳 روش پرداخت</h2>
-<div class="notice">
-<strong style="display:block;font-size:18px;margin-bottom:10px">💳 اطلاعات کارت پرداخت</strong>
-<div style="font-size:20px;direction:ltr;text-align:center;letter-spacing:1px;margin:12px 0">6219 8614 5481 4061</div>
-<div style="text-align:center;color:#fff">به نام: <strong>حسین</strong></div>
-<button style="margin-top:12px;width:100%" onclick="navigator.clipboard.writeText('6219861454814061').then(()=>alert('شماره کارت کپی شد.')).catch(()=>alert('امکان کپی خودکار نیست.'))">کپی شماره کارت</button>
-<p class="muted">قبل از پرداخت، نام صاحب کارت و مبلغ را بررسی کنید. هرگز رمز کارت یا CVV2 را برای کسی ارسال نکنید.</p>
-</div></section>
+<section class="card" style="margin-top:16px"><h2>💳 روش پرداخت</h2><div class="notice">پس از ثبت درخواست، مدیر اطلاعات پرداخت و مراحل تکمیل سفارش را اعلام می‌کند. تا تأیید مدیر، خرید نهایی نیست. هرگز رمز کارت، CVV2 یا رمز یک‌بارمصرف را ارسال نکنید.</div></section>
 <div class="grid">
-<section class="card"><h2>📊 وضعیت فروش</h2>
-<div class="stat"><span>قیمت هر ۱ کا سکه</span><strong id="price">—</strong></div>
-<div class="stat"><span>موجودی سکه</span><strong id="stock">—</strong></div>
-<div class="stat"><span>سکه انتخاب‌شده</span><strong id="chosen">۱ کا</strong></div>
-<div class="stat"><span>مبلغ نهایی</span><strong id="total">—</strong></div>
-<p class="muted">برای انتخاب مقدار سکه، یکی از دکمه‌ها را بزنید.</p></section>
-<section class="card"><h2>🪙 انتخاب مقدار سکه</h2><div class="coins" id="coins"></div>
-<h2 style="margin-top:20px">🧾 ثبت درخواست خرید</h2>
-<p class="muted">مقدار انتخابی: <b id="payAmount">۱ کا</b> | مبلغ قابل پرداخت: <b id="payTotal">—</b></p>
-<label for="rubikaId" class="muted">آیدی روبیکا (اجباری)</label>
-<input id="rubikaId" type="text" placeholder="آیدی روبیکای خود را وارد کنید" required>
-<label for="animalId" class="muted">شناسه انیمال (اجباری)</label>
-<input id="animalId" type="text" placeholder="شناسه حساب انیمال را وارد کنید" required>
-<div id="receiptSection">
-<label for="paymentFile" class="muted">📎 رسید پرداخت (همراه ثبت درخواست ارسال می‌شود)</label>
-<input id="paymentFile" type="file" accept="image/*,.pdf">
-<button onclick="order()">ثبت درخواست خرید و ارسال رسید</button>
+<section class="card"><h2>📊 وضعیت فروش</h2><div class="stat"><span>قیمت هر ۱ کا سکه</span><strong id="price">—</strong></div><div class="stat"><span>موجودی سکه</span><strong id="stock">—</strong></div><div class="stat"><span>سکه انتخاب‌شده</span><strong id="chosen">۱ کا</strong></div><div class="stat"><span>مبلغ نهایی</span><strong id="total">—</strong></div><p class="muted">برای انتخاب مقدار سکه، یکی از دکمه‌ها را بزنید.</p></section>
+<section class="card"><h2>🪙 انتخاب مقدار سکه</h2><div class="coins" id="coins"></div><h2 style="margin-top:20px">🧾 ثبت درخواست خرید</h2><p class="muted">مقدار انتخابی: <b id="payAmount">۱ کا</b> | مبلغ قابل پرداخت: <b id="payTotal">—</b></p><label class="muted" for="rubikaId">آیدی روبیکا</label><input id="rubikaId" placeholder="آیدی روبیکای خود را وارد کنید"><label class="muted" for="animalId">شناسه انیمال</label><input id="animalId" placeholder="شناسه حساب انیمال را وارد کنید"><label class="muted" for="paymentFile">📎 رسید پرداخت (حداکثر ۵ مگابایت)</label><input id="paymentFile" type="file" accept="image/*,.pdf"><button id="orderBtn" onclick="order()">ثبت درخواست خرید و ارسال رسید</button><p class="muted">رسید فقط برای بررسی مدیر ذخیره می‌شود. پرداخت به‌صورت خودکار تأیید نمی‌شود.</p></section>
 </div>
-<p class="muted">پس از پرداخت، رسید را همین‌جا ارسال کنید. مدیر آن را بررسی می‌کند؛ تا تأیید مدیر، خرید نهایی نیست. اطلاعات محرمانه کارت مثل رمز و CVV2 را ارسال نکنید.</p>
-<p class="muted">این نسخه نمایشی است؛ پول جابه‌جا نمی‌کند و پرداخت را به‌صورت خودکار تأیید نمی‌کند.</p></section>
-</div>
-
-<section class="card" style="margin-top:16px"><h2>⭐ رضایت خریداران</h2><div id="reviews"><p class="muted">هنوز رضایتی ثبت نشده است.</p></div></section>
+<section class="card" style="margin-top:16px"><h2>⭐ رضایت خریداران</h2><div id="reviews"><p class="muted">در حال دریافت اطلاعات…</p></div></section>
 <section class="card" style="margin-top:16px"><h2>🔐 پنل مدیریت</h2>
-<div id="login"><p class="muted">ورود مدیر برای نسخه نمایشی. این ورود داخل مرورگر امن نیست و برای استفاده واقعی باید به سرور و احراز هویت امن متصل شود.</p>
-<input id="username" type="text" placeholder="نام کاربری"><input id="pass" type="password" placeholder="رمز عبور مدیر">
-<button onclick="login()">ورود به پنل</button><p class="muted" id="loginMsg"></p></div>
-<div id="admin" class="hidden">
-<div class="grid">
-<div><label>قیمت هر ۱ کا (تومان)</label><input id="editPrice" type="number" min="0"></div>
-<div><label>موجودی کل (کا)</label><input id="editStock" type="number" min="0"></div></div>
-<button onclick="saveSettings()">ذخیره قیمت و موجودی</button>
-<hr style="border-color:#34415d;margin:20px 0">
-<h2>درخواست‌های خرید</h2><div id="orders"></div>
-<hr style="border-color:#34415d;margin:20px 0">
-<h2>افزودن عکس رضایت</h2><input id="reviewName" placeholder="نام نمایشی خریدار"><input id="reviewImage" type="file" accept="image/*"><button onclick="addReview()">انتشار رضایت</button>
-<p class="muted">عکس‌ها فقط در همین مرورگر ذخیره می‌شوند؛ برای انتشار عمومی باید فضای ذخیره‌سازی امن به سایت وصل شود.</p>
-<button class="btn2" onclick="logout()">خروج از پنل</button></div>
+<div id="login"><p class="muted">برای ورود مدیر، ایمیل و رمز حسابی را وارد کنید که در Supabase ساخته و دسترسی مدیریتش فعال شده است.</p><input id="adminEmail" type="email" placeholder="ایمیل مدیر"><input id="adminPass" type="password" placeholder="رمز عبور"><button onclick="login()">ورود به پنل</button><p class="muted" id="loginMsg"></p></div>
+<div id="admin" class="hidden"><div class="grid"><div><label>قیمت هر ۱ کا (تومان)</label><input id="editPrice" type="number" min="0"></div><div><label>موجودی کل (کا)</label><input id="editStock" type="number" min="0"></div></div><button onclick="saveSettings()">ذخیره قیمت و موجودی</button><hr style="border-color:#34415d;margin:20px 0"><h2>درخواست‌های خرید</h2><div id="orders">در حال دریافت…</div><hr style="border-color:#34415d;margin:20px 0"><h2>افزودن عکس رضایت</h2><input id="reviewName" placeholder="نام نمایشی خریدار"><input id="reviewImage" type="file" accept="image/*"><button onclick="addReview()">انتشار رضایت</button><p class="muted">عکس‌های رضایت برای همه بازدیدکنندگان نمایش داده می‌شوند.</p><button class="btn2" onclick="logout()">خروج از پنل</button></div>
 </section>
 </main><footer>ANIMAL RUSH © 2026</footer>
 <script>
-const $=id=>document.getElementById(id);
-let state=JSON.parse(localStorage.getItem('ar_state')||'null')||{price:1000,stock:100,orders:[],reviews:[]};
-let selected=1;
-function persist(){localStorage.setItem('ar_state',JSON.stringify(state));render()}
-function money(n){return Number(n).toLocaleString('fa-IR')+' تومان'}
-function render(){
-$('price').textContent=money(state.price);$('stock').textContent=state.stock.toLocaleString('fa-IR')+' کا';
-$('chosen').textContent=selected.toLocaleString('fa-IR')+' کا';$('total').textContent=money(selected*state.price);$('payAmount').textContent=selected.toLocaleString('fa-IR')+' کا';$('payTotal').textContent=money(selected*state.price);
-$('editPrice').value=state.price;$('editStock').value=state.stock;
-$('reviews').innerHTML=state.reviews.length?state.reviews.map(r=>`<div class="review"><b>${esc(r.name)}</b>${r.img?`<img src="${r.img}">`:''}</div>`).join(''):'<p class="muted">هنوز رضایتی ثبت نشده است.</p>';
-$('orders').innerHTML=state.orders.length?'<table><tr><th>خریدار</th><th>مقدار</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr>'+state.orders.map((o,i)=>`<tr><td>${esc(o.name)}<br>${esc(o.contact)}${o.receipt?`<br><a download="${esc(o.receiptName||'receipt')}" href="${o.receipt}" style="color:#ffc857">مشاهده/دریافت رسید</a>`:''}</td><td>${o.amount} کا</td><td>${money(o.total)}</td><td>${o.status}</td><td><button onclick="decision(${i},'تأیید شد')">قبول</button> <button class="btn2" onclick="decision(${i},'رد شد')">رد</button></td></tr>`).join('')+'</table>':'<p class="muted">درخواستی ثبت نشده است.</p>';
-}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-for(let i=1;i<=100;i++){let b=document.createElement('button');b.className='coin'+(i===1?' active':'');b.textContent=i+' کا';b.onclick=()=>{selected=i;document.querySelectorAll('.coin').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};$('coins').appendChild(b)}
-function order(){let rubikaId=$('rubikaId').value.trim(),animalId=$('animalId').value.trim(),file=$('paymentFile').files[0];if(!rubikaId||!animalId){updateReceiptAccess();return alert('ابتدا آیدی روبیکا و شناسه انیمال را هر دو وارد کنید.');}if(!file)return alert('لطفاً فایل رسید پرداخت را انتخاب کنید.');if(file.size>5*1024*1024)return alert('حجم فایل باید کمتر از ۵ مگابایت باشد.');if(selected>state.stock)return alert('موجودی کافی نیست.');let reader=new FileReader();reader.onload=()=>{state.orders.push({rubikaId,animalId,receiptName:file.name,receipt:reader.result,amount:selected,total:selected*state.price,status:'در انتظار بررسی پرداخت'});persist();alert('درخواست و فایل رسید برای بررسی مدیر ثبت شد. تا تأیید مدیر، خرید نهایی نیست.');$('paymentFile').value='';};reader.readAsDataURL(file);}
-function login(){if($('username').value.trim()!=='HOSSEIN1234'||$('pass').value!=='AR_Hossein#2026'){$('loginMsg').textContent='نام کاربری یا رمز اشتباه است.';return} $('login').classList.add('hidden');$('admin').classList.remove('hidden');$('loginMsg').textContent='';}
-function logout(){$('admin').classList.add('hidden');$('login').classList.remove('hidden')}
-function saveSettings(){state.price=Math.max(0,Number($('editPrice').value)||0);state.stock=Math.max(0,Number($('editStock').value)||0);persist();alert('تنظیمات در همین مرورگر ذخیره شد.')}
-function decision(i,s){state.orders[i].status=s;persist()}
-function addReview(){let f=$('reviewImage').files[0],name=$('reviewName').value.trim()||'خریدار';if(!f)return alert('یک عکس انتخاب کنید.');let rd=new FileReader();rd.onload=()=>{state.reviews.unshift({name,img:rd.result});persist();$('reviewImage').value='';$('reviewName').value=''};rd.readAsDataURL(f)}
-render();
+const SUPABASE_URL='https://rdupexuxzqjahvlmfzpc.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_2qBIxT3uFO08DR_LP-ACQw_q2vIMaqT';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);let settings={price:1000,stock:100},selected=1,isAdmin=false;
+function money(n){return Number(n||0).toLocaleString('fa-IR')+' تومان'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function draw(){ $('price').textContent=money(settings.price);$('stock').textContent=Number(settings.stock).toLocaleString('fa-IR')+' کا';$('chosen').textContent=selected.toLocaleString('fa-IR')+' کا';$('total').textContent=money(selected*settings.price);$('payAmount').textContent=selected.toLocaleString('fa-IR')+' کا';$('payTotal').textContent=money(selected*settings.price);if(isAdmin){$('editPrice').value=settings.price;$('editStock').value=settings.stock;} }
+for(let i=1;i<=100;i++){const b=document.createElement('button');b.className='coin'+(i===1?' active':'');b.textContent=i+' کا';b.onclick=()=>{selected=i;document.querySelectorAll('.coin').forEach(x=>x.classList.remove('active'));b.classList.add('active');draw()};$('coins').appendChild(b)}
+async function loadPublic(){try{const {data:s,error}=await client.from('shop_settings').select('price,stock').eq('id',1).single();if(error)throw error;settings=s;draw();const {data:r,error:re}=await client.from('shop_reviews').select('id,display_name,image_path,created_at').order('created_at',{ascending:false});if(re)throw re;$('reviews').innerHTML=r.length?r.map(x=>`<div class="review"><b>${esc(x.display_name)}</b><img src="${client.storage.from('reviews').getPublicUrl(x.image_path).data.publicUrl}" alt="رضایت خریدار"></div>`).join(''):'<p class="muted">هنوز رضایتی ثبت نشده است.</p>';}catch(e){console.error(e);$('reviews').innerHTML='<p class="muted">اتصال یا تنظیمات دیتابیس کامل نیست. فایل SQL راه‌اندازی را در Supabase اجرا کنید.</p>';alertOnce('دریافت اطلاعات از سرور ناموفق بود. ابتدا فایل SQL راه‌اندازی را در Supabase اجرا کنید.');}}
+let alerted=false;function alertOnce(m){if(!alerted){alerted=true;console.warn(m)}}
+async function order(){const rubika_id=$('rubikaId').value.trim(),animal_id=$('animalId').value.trim(),file=$('paymentFile').files[0];if(!rubika_id||!animal_id)return alert('آیدی روبیکا و شناسه انیمال را وارد کنید.');if(!file)return alert('لطفاً فایل رسید را انتخاب کنید.');if(file.size>5*1024*1024)return alert('حجم فایل باید کمتر از ۵ مگابایت باشد.');if(selected>settings.stock)return alert('موجودی کافی نیست.');if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))return alert('فقط عکس JPG/PNG/WEBP یا فایل PDF مجاز است.');const btn=$('orderBtn');btn.disabled=true;btn.textContent='در حال ارسال…';try{const ext=(file.name.split('.').pop()||'file').replace(/[^a-zA-Z0-9]/g,'').slice(0,8)||'file';const path=`orders/${crypto.randomUUID()}.${ext}`;const {error:upErr}=await client.storage.from('receipts').upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const {error}=await client.from('shop_orders').insert({rubika_id,animal_id,amount:selected,total:selected*settings.price,receipt_path:path,receipt_name:file.name});if(error){await client.storage.from('receipts').remove([path]);throw error;}alert('درخواست خرید با موفقیت ثبت شد و برای مدیر ارسال شد.');$('rubikaId').value='';$('animalId').value='';$('paymentFile').value='';}catch(e){console.error(e);alert('ثبت درخواست ناموفق بود: '+(e.message||'خطای اتصال یا تنظیمات دیتابیس'));}finally{btn.disabled=false;btn.textContent='ثبت درخواست خرید و ارسال رسید';}}
+async function login(){const email=$('adminEmail').value.trim(),password=$('adminPass').value;if(!email||!password)return $('loginMsg').textContent='ایمیل و رمز را وارد کنید.';$('loginMsg').textContent='در حال بررسی…';try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;const {data:a,error:ae}=await client.from('shop_admins').select('user_id').eq('user_id',data.user.id).maybeSingle();if(ae)throw ae;if(!a){await client.auth.signOut();throw new Error('این حساب دسترسی مدیر ندارد. ابتدا شناسه کاربر را در جدول shop_admins ثبت کنید.');}isAdmin=true;$('login').classList.add('hidden');$('admin').classList.remove('hidden');$('loginMsg').textContent='';await loadAdmin();}catch(e){$('loginMsg').textContent=e.message||'ورود ناموفق بود.';}}
+async function loadAdmin(){try{const {data:s,error}=await client.from('shop_settings').select('price,stock').eq('id',1).single();if(error)throw error;settings=s;draw();const {data:orders,error:oe}=await client.from('shop_orders').select('*').order('created_at',{ascending:false});if(oe)throw oe;$('orders').innerHTML=orders.length?'<table><tr><th>اطلاعات خریدار</th><th>مقدار</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr>'+orders.map(o=>`<tr><td>روبیکا: ${esc(o.rubika_id)}<br>انیمال: ${esc(o.animal_id)}<br><button class="btn2" onclick="receipt('${esc(o.receipt_path)}')">مشاهده رسید</button></td><td>${Number(o.amount)} کا</td><td>${money(o.total)}</td><td>${esc(o.status)}</td><td><div class="admin-actions"><button onclick="decision('${o.id}','تأیید شد')">قبول</button><button class="btn2" onclick="decision('${o.id}','رد شد')">رد</button></div></td></tr>`).join('')+'</table>':'<p class="muted">درخواستی ثبت نشده است.</p>';}catch(e){console.error(e);alert('بارگذاری پنل مدیر ناموفق بود: '+e.message)}}
+async function receipt(path){try{const {data,error}=await client.storage.from('receipts').createSignedUrl(path,300);if(error)throw error;window.open(data.signedUrl,'_blank','noopener');}catch(e){alert('دریافت رسید ناموفق بود: '+e.message)}}
+async function saveSettings(){try{const price=Math.max(0,Number($('editPrice').value)||0),stock=Math.max(0,Number($('editStock').value)||0);const {error}=await client.from('shop_settings').update({price,stock,updated_at:new Date().toISOString()}).eq('id',1);if(error)throw error;settings={price,stock};draw();alert('قیمت و موجودی برای همه کاربران ذخیره شد.');}catch(e){alert('ذخیره ناموفق بود: '+e.message)}}
+async function decision(id,status){try{const {error}=await client.from('shop_orders').update({status}).eq('id',id);if(error)throw error;await loadAdmin();}catch(e){alert('تغییر وضعیت ناموفق بود: '+e.message)}}
+async function addReview(){const f=$('reviewImage').files[0],name=$('reviewName').value.trim()||'خریدار';if(!f)return alert('یک عکس انتخاب کنید.');if(f.size>5*1024*1024)return alert('حجم عکس باید کمتر از ۵ مگابایت باشد.');if(!['image/jpeg','image/png','image/webp'].includes(f.type))return alert('فقط JPG/PNG/WEBP مجاز است.');try{const ext=f.name.split('.').pop().toLowerCase(),path=`${crypto.randomUUID()}.${ext}`;const {error:upErr}=await client.storage.from('reviews').upload(path,f,{upsert:false,contentType:f.type});if(upErr)throw upErr;const {error}=await client.from('shop_reviews').insert({display_name:name,image_path:path});if(error){await client.storage.from('reviews').remove([path]);throw error;}$('reviewName').value='';$('reviewImage').value='';await loadPublic();alert('رضایت خریدار منتشر شد.');}catch(e){alert('انتشار ناموفق بود: '+e.message)}}
+async function logout(){await client.auth.signOut();isAdmin=false;$('admin').classList.add('hidden');$('login').classList.remove('hidden');$('adminPass').value='';}
+(async()=>{await loadPublic();const {data:{session}}=await client.auth.getSession();if(session){const {data:a}=await client.from('shop_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();if(a){isAdmin=true;$('login').classList.add('hidden');$('admin').classList.remove('hidden');await loadAdmin();}}})();
 </script></body></html>
