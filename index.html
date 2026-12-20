@@ -11,7 +11,12 @@
 <body>
 <header><div class="logo">🐾 ANIMAL RUSH</div><p>فروش سکه با کیفیت • خرید آسان • نمایش رضایت خریداران</p></header>
 <main class="wrap">
-<section class="card" style="margin-top:16px"><h2>💳 روش پرداخت</h2><div class="notice">پس از ثبت درخواست، مدیر اطلاعات پرداخت و مراحل تکمیل سفارش را اعلام می‌کند. تا تأیید مدیر، خرید نهایی نیست. هرگز رمز کارت، CVV2 یا رمز یک‌بارمصرف را ارسال نکنید.</div></section>
+<section class="card" style="margin-top:16px"><h2>💳 روش پرداخت</h2><div class="notice" style="text-align:center">
+  <div style="font-weight:bold;font-size:18px;margin-bottom:10px">شماره کارت</div>
+  <button type="button" id="copyCardBtn" style="font-size:clamp(18px,4vw,25px);letter-spacing:1px;direction:ltr" onclick="copyCardNumber()">6219861454814061</button>
+  <div style="margin-top:12px;font-weight:bold">به نام حسین</div>
+  <div id="copyCardMsg" aria-live="polite" style="font-size:13px;margin-top:8px">برای کپی شماره کارت، روی آن کلیک کنید.</div>
+</div></section>
 <div class="grid">
 <section class="card"><h2>📊 وضعیت فروش</h2><div class="stat"><span>قیمت هر ۱ کا سکه</span><strong id="price">—</strong></div><div class="stat"><span>موجودی سکه</span><strong id="stock">—</strong></div><div class="stat"><span>سکه انتخاب‌شده</span><strong id="chosen">۱ کا</strong></div><div class="stat"><span>مبلغ نهایی</span><strong id="total">—</strong></div><p class="muted">برای انتخاب مقدار سکه، یکی از دکمه‌ها را بزنید.</p></section>
 <section class="card"><h2>🪙 انتخاب مقدار سکه</h2><div class="coins" id="coins"></div><h2 style="margin-top:20px">🧾 ثبت درخواست خرید</h2><p class="muted">مقدار انتخابی: <b id="payAmount">۱ کا</b> | مبلغ قابل پرداخت: <b id="payTotal">—</b></p><label class="muted" for="rubikaId">آیدی روبیکا</label><input id="rubikaId" placeholder="آیدی روبیکای خود را وارد کنید"><label class="muted" for="animalId">شناسه انیمال</label><input id="animalId" placeholder="شناسه حساب انیمال را وارد کنید"><label class="muted" for="paymentFile">📎 رسید پرداخت (حداکثر ۵ مگابایت)</label><input id="paymentFile" type="file" accept="image/*,.pdf"><button id="orderBtn" onclick="order()">ثبت درخواست خرید و ارسال رسید</button><p class="muted">رسید فقط برای بررسی مدیر ذخیره می‌شود. پرداخت به‌صورت خودکار تأیید نمی‌شود.</p></section>
@@ -23,6 +28,25 @@
 </section>
 </main><footer>ANIMAL RUSH © 2026</footer>
 <script>
+
+async function copyCardNumber(){
+  const cardNumber = '6219861454814061';
+  const msg = document.getElementById('copyCardMsg');
+  try {
+    await navigator.clipboard.writeText(cardNumber);
+    msg.textContent = 'شماره کارت کپی شد ✓';
+  } catch (e) {
+    const field = document.createElement('textarea');
+    field.value = cardNumber;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    msg.textContent = copied ? 'شماره کارت کپی شد ✓' : 'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.';
+  }
+}
 const SUPABASE_URL='https://rdupexuxzqjahvlmfzpc.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_2qBIxT3uFO08DR_LP-ACQw_q2vIMaqT';
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
