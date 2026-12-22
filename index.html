@@ -79,6 +79,7 @@ const $=id=>document.getElementById(id);
 let settings={price:1000,stock:100},selected=1,isAdmin=false,adminUser=null,refreshTimer=null;
 function money(n){return Number(n||0).toLocaleString('fa-IR')+' تومان'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeId(){return (globalThis.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():'ar-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}
 function showError(prefix,e){console.error(prefix,e);let msg=e?.message||e?.error_description||String(e||'خطای نامشخص');if(msg==='Failed to fetch')msg='ارتباط مرورگر با Supabase برقرار نشد. اینترنت، آدرس پروژه و وضعیت سرویس Supabase را بررسی کنید.';alert(prefix+'\n'+msg)}
 function draw(){
  $('price').textContent=money(settings.price);$('stock').textContent=Number(settings.stock).toLocaleString('fa-IR')+' کا';
@@ -100,13 +101,17 @@ async function order(){
  if(!file)return alert('لطفاً فایل رسید پرداخت را انتخاب کنید.');
  if(file.size>5*1024*1024)return alert('حجم فایل باید کمتر از ۵ مگابایت باشد.');
  if(selected>settings.stock)return alert('موجودی کافی نیست.');
- if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))return alert('فقط عکس JPG/PNG/WEBP یا فایل PDF مجاز است.');
+ const ext=(file.name.split('.').pop()||'').toLowerCase();
+ const allowedExt=['jpg','jpeg','png','webp','gif','heic','heif','pdf'];
+ const allowedMime=file.type.startsWith('image/')||file.type==='application/pdf'||(!file.type&&allowedExt.includes(ext));
+ if(!allowedMime||!allowedExt.includes(ext))return alert('فقط فایل تصویری یا PDF با پسوند JPG، PNG، WEBP، GIF، HEIC، HEIF یا PDF مجاز است.');
  const btn=document.querySelector('#receiptSection button');btn.disabled=true;const old=btn.textContent;btn.textContent='در حال ارسال…';
  let path=null;
  try{
   const ext=(file.name.split('.').pop()||'file').replace(/[^a-zA-Z0-9]/g,'').slice(0,8)||'file';
-  path=`orders/${crypto.randomUUID()}.${ext}`;
-  const {error:upErr}=await client.storage.from('receipts').upload(path,file,{upsert:false,contentType:file.type});
+  path=`orders/${makeId()}.${ext}`;
+  const contentType=file.type||(ext==='pdf'?'application/pdf':({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',heif:'image/heif'}[ext]||'application/octet-stream'));
+  const {error:upErr}=await client.storage.from('receipts').upload(path,file,{upsert:false,contentType});
   if(upErr)throw new Error('مرحله آپلود رسید: '+upErr.message);
   const {error}=await client.from('shop_orders').insert({rubika_id,animal_id,amount:selected,total:selected*settings.price,receipt_path:path,receipt_name:file.name});
   if(error){await client.storage.from('receipts').remove([path]);path=null;throw new Error('مرحله ثبت درخواست: '+error.message);}
@@ -133,7 +138,7 @@ async function loadAdmin(){
 async function receipt(path){try{const {data,error}=await client.storage.from('receipts').createSignedUrl(path,300);if(error)throw error;window.open(data.signedUrl,'_blank','noopener');}catch(e){showError('دریافت رسید ناموفق بود:',e)}}
 async function saveSettings(){try{const price=Math.max(0,Number($('editPrice').value)||0),stock=Math.max(0,Number($('editStock').value)||0);const {error}=await client.from('shop_settings').update({price,stock,updated_at:new Date().toISOString()}).eq('id',1);if(error)throw error;settings={price,stock};draw();alert('قیمت و موجودی برای همه کاربران ذخیره شد.');}catch(e){showError('ذخیره تنظیمات ناموفق بود:',e)}}
 async function decision(id,status){try{const {error}=await client.from('shop_orders').update({status}).eq('id',id);if(error)throw error;await loadAdmin();}catch(e){showError('تغییر وضعیت ناموفق بود:',e)}}
-async function addReview(){const f=$('reviewImage').files[0],name=$('reviewName').value.trim()||'خریدار';if(!f)return alert('یک عکس انتخاب کنید.');if(f.size>5*1024*1024)return alert('حجم عکس باید کمتر از ۵ مگابایت باشد.');if(!['image/jpeg','image/png','image/webp'].includes(f.type))return alert('فقط JPG/PNG/WEBP مجاز است.');try{const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=`${crypto.randomUUID()}.${ext}`;const {error:upErr}=await client.storage.from('reviews').upload(path,f,{upsert:false,contentType:f.type});if(upErr)throw upErr;const {error}=await client.from('shop_reviews').insert({display_name:name,image_path:path});if(error){await client.storage.from('reviews').remove([path]);throw error;}$('reviewName').value='';$('reviewImage').value='';await loadPublic();alert('رضایت خریدار منتشر شد.');}catch(e){showError('انتشار رضایت ناموفق بود:',e)}}
+async function addReview(){const f=$('reviewImage').files[0],name=$('reviewName').value.trim()||'خریدار';if(!f)return alert('یک عکس انتخاب کنید.');if(f.size>5*1024*1024)return alert('حجم عکس باید کمتر از ۵ مگابایت باشد.');if(!['image/jpeg','image/png','image/webp'].includes(f.type))return alert('فقط JPG/PNG/WEBP مجاز است.');try{const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=`${makeId()}.${ext}`;const {error:upErr}=await client.storage.from('reviews').upload(path,f,{upsert:false,contentType:f.type});if(upErr)throw upErr;const {error}=await client.from('shop_reviews').insert({display_name:name,image_path:path});if(error){await client.storage.from('reviews').remove([path]);throw error;}$('reviewName').value='';$('reviewImage').value='';await loadPublic();alert('رضایت خریدار منتشر شد.');}catch(e){showError('انتشار رضایت ناموفق بود:',e)}}
 async function logout(){await client.auth.signOut();isAdmin=false;adminUser=null;$('admin').classList.add('hidden');$('login').classList.remove('hidden');$('pass').value='';}
 // Live updates: all visitors see shared settings/reviews; admins also see incoming orders.
 function enableLiveUpdates(){
